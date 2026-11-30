@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Swiggy CampusHub — Food for Thought 2.0 Prototype</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            swiggy: {
+              orange: '#fc8019',
+              dark: '#1c1c27',
+              gray: '#686b78',
+              lightGray: '#f2f2f6',
+              green: '#60b244',
+              red: '#db4437'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @keyframes pulse-fast {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+    .animate-pulse-fast {
+      animation: pulse-fast 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans min-h-screen flex flex-col antialiased">
+
+  <!-- Top Global Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 bg-swiggy-orange rounded-xl flex items-center justify-center text-white font-black text-xl shadow-md shadow-orange-200">
+          S
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-extrabold text-lg tracking-tight text-slate-900">Swiggy</span>
+            <span class="bg-gradient-to-r from-orange-500 to-amber-500 text-white text-[11px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">CampusHub</span>
+          </div>
+          <p class="text-xs text-slate-500 flex items-center gap-1 font-medium">
+            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-swiggy-orange"></i>
+            IIT Delhi Campus • <span class="text-emerald-600 font-semibold flex items-center gap-1">Student Verified <i data-lucide="shield-check" class="w-3.5 h-3.5"></i></span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="flex bg-slate-100 p-1 rounded-xl border border-slate-200">
+        <button id="tab-drop" onclick="switchTab('drop')" class="px-4 py-2 rounded-lg font-bold text-xs md:text-sm flex items-center gap-2 transition-all bg-white text-swiggy-orange shadow-sm">
+          <i data-lucide="package-check" class="w-4 h-4"></i>
+          Campus Drop (Batched)
+        </button>
+        <button id="tab-dineout" onclick="switchTab('dineout')" class="px-4 py-2 rounded-lg font-semibold text-xs md:text-sm flex items-center gap-2 transition-all text-slate-600 hover:text-slate-900">
+          <i data-lucide="utensils" class="w-4 h-4"></i>
+          Dineout Tablemates
+        </button>
+        <button id="tab-mcp" onclick="switchTab('mcp')" class="px-4 py-2 rounded-lg font-semibold text-xs md:text-sm flex items-center gap-2 transition-all text-slate-600 hover:text-slate-900">
+          <i data-lucide="cpu" class="w-4 h-4"></i>
+          Swiggy MCP AI Hub
+        </button>
+      </nav>
+
+      <div class="hidden md:flex items-center gap-3">
+        <div class="bg-orange-50 border border-orange-200 text-swiggy-orange px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+          Saved ₹230 this week
+        </div>
+        <div class="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center font-bold text-xs text-slate-700 border border-slate-300">
+          AK
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-6xl mx-auto px-4 py-6 flex-1 w-full">
+
+    <!-- ========================================== -->
+    <!-- TAB 1: SWIGGY CAMPUS DROP (HOSTEL BATCHING) -->
+    <!-- ========================================== -->
+    <div id="view-drop" class="space-y-6">
+      <!-- Banner / Pod Status -->
+      <div class="bg-gradient-to-br from-slate-900 via-slate-800 to-orange-950 text-white rounded-2xl p-6 shadow-xl relative overflow-hidden">
+        <div class="absolute -right-10 -bottom-10 opacity-10 pointer-events-none">
+          <i data-lucide="bike" class="w-72 h-72"></i>
+        </div>
+        <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="space-y-2">
+            <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-orange-500/20 text-orange-400 border border-orange-500/30 text-xs font-bold uppercase tracking-wider">
+              <span class="w-2 h-2 rounded-full bg-orange-400 animate-ping"></span>
+              Midnight Cravings Batching Active
+            </div>
+            <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight">Hostel Hyper-Drop Pod</h1>
+            <p class="text-slate-300 text-sm max-w-xl">
+              Orders from your wing are batched and delivered directly to the <span class="text-orange-400 font-semibold">Campus Gate 1 Security Pod</span>. Group pooling reduces rider gate wait times and drops delivery fees to ₹0!
+            </p>
+          </div>
+
+          <!-- Countdown Card -->
+          <div class="bg-white/10 backdrop-blur-md border border-white/20 p-4 rounded-xl text-center min-w-[200px]">
+            <span class="text-xs uppercase tracking-wider text-slate-300 font-semibold block">Next Batched Drop</span>
+            <div class="text-3xl font-black text-amber-400 my-1 font-mono tracking-wider" id="countdown-timer">11:30 PM</div>
+            <span class="text-[11px] text-emerald-300 font-medium flex items-center justify-center gap-1">
+              <i data-lucide="clock" class="w-3 h-3"></i> Window closes in 08:24 mins
+            </span>
+          </div>
+        </div>
+
+        <!-- Campus Pod Selector -->
+        <div class="mt-6 pt-4 border-t border-white/10 flex flex-wrap items-center gap-2 text-xs">
+          <span class="text-slate-400 font-medium">Pickup Pod:</span>
+          <button class="bg-white/20 hover:bg-white/30 text-white font-bold px-3 py-1.5 rounded-lg border border-white/30 flex items-center gap-1.5 transition">
+            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-orange-400"></i> Main Security Gate 1
+          </button>
+          <button class="bg-white/5 hover:bg-white/10 text-slate-300 px-3 py-1.5 rounded-lg border border-white/10 flex items-center gap-1.5 transition">
+            Hostel Block 4 Canopy
+          </button>
+          <button class="bg-white/5 hover:bg-white/10 text-slate-300 px-3 py-1.5 rounded-lg border border-white/10 flex items-center gap-1.5 transition">
+            Girls Hostel Hub (Gate 2)
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Campus Pools Section -->
+      <div>
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h2 class="text-xl font-black text-slate-900 tracking-tight">Active Hostel Pools Near You</h2>
+            <p class="text-xs text-slate-500">Join an existing batch or start a new pool to unlock free delivery</p>
+          </div>
+          <span class="text-xs bg-emerald-100 text-emerald-800 font-bold px-2.5 py-1 rounded-full flex items-center gap-1">
+            <i data-lucide="zap" class="w-3.5 h-3.5 text-emerald-600"></i> 14 Wingmates Ordering
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- Pool Card 1 (Active / Almost Full) -->
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-md transition-all flex flex-col justify-between relative overflow-hidden">
+            <div class="absolute top-0 right-0 bg-emerald-500 text-white text-[10px] font-black px-3 py-1 rounded-bl-xl uppercase tracking-wider">
+              ₹0 Delivery Unlocked!
+            </div>
+            <div>
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-12 h-12 bg-amber-50 rounded-xl flex items-center justify-center text-2xl border border-amber-200">
+                  🌯
+                </div>
+                <div>
+                  <h3 class="font-bold text-slate-900 leading-tight">Faasos Midnight Rolls</h3>
+                  <p class="text-xs text-slate-500">Rolls, Wraps & Bites • 4.3 ★</p>
+                </div>
+              </div>
+
+              <!-- Pool Progress -->
+              <div class="space-y-1.5 my-4">
+                <div class="flex justify-between text-xs font-semibold">
+                  <span class="text-slate-600">Wing Pool Progress</span>
+                  <span class="text-emerald-600 font-bold">4 / 5 Students</span>
+                </div>
+                <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                  <div class="bg-emerald-500 h-full rounded-full transition-all duration-500" style="width: 80%"></div>
+                </div>
+                <p class="text-[11px] text-slate-500 flex items-center gap-1 mt-1">
+                  <i data-lucide="users" class="w-3 h-3 text-slate-400"></i> Aryan (H4), Priya (H2), Kabir (H4), +1 more
+                </p>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+              <div>
+                <span class="text-[11px] text-slate-400 line-through">₹45 delivery</span>
+                <div class="text-sm font-black text-emerald-600">₹0 Delivery Fee</div>
+              </div>
+              <button onclick="selectPool('Faasos Midnight Rolls', 'Classic Chicken Roll', 140, '₹0')" class="bg-swiggy-orange hover:bg-orange-600 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition shadow-md shadow-orange-100 flex items-center gap-1.5">
+                Join & Add Item <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Pool Card 2 (In Progress) -->
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-md transition-all flex flex-col justify-between relative overflow-hidden">
+            <div class="absolute top-0 right-0 bg-amber-500 text-white text-[10px] font-black px-3 py-1 rounded-bl-xl uppercase tracking-wider">
+              1 More for ₹0 Fee
+            </div>
+            <div>
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-12 h-12 bg-red-50 rounded-xl flex items-center justify-center text-2xl border border-red-200">
+                  🍔
+                </div>
+                <div>
+                  <h3 class="font-bold text-slate-900 leading-tight">Burger King Express</h3>
+                  <p class="text-xs text-slate-500">Crispy Burgers & Fries • 4.2 ★</p>
+                </div>
+              </div>
+
+              <!-- Pool Progress -->
+              <div class="space-y-1.5 my-4">
+                <div class="flex justify-between text-xs font-semibold">
+                  <span class="text-slate-600">Wing Pool Progress</span>
+                  <span class="text-amber-600 font-bold">2 / 3 Students</span>
+                </div>
+                <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                  <div class="bg-amber-500 h-full rounded-full transition-all duration-500" style="width: 66%"></div>
+                </div>
+                <p class="text-[11px] text-slate-500 flex items-center gap-1 mt-1">
+                  <i data-lucide="users" class="w-3 h-3 text-slate-400"></i> Rohit (H1), Sneha (H3)
+                </p>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+              <div>
+                <span class="text-[11px] text-slate-400 line-through">₹50 delivery</span>
+                <div class="text-sm font-black text-amber-600">₹9 Delivery Fee</div>
+              </div>
+              <button onclick="selectPool('Burger King Express', 'Crispy Veg Whopper', 129, '₹9')" class="bg-swiggy-orange hover:bg-orange-600 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition shadow-md shadow-orange-100 flex items-center gap-1.5">
+                Join & Add Item <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Pool Card 3 (Biryani Cravings) -->
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-md transition-all flex flex-col justify-between relative overflow-hidden">
+            <div class="absolute top-0 right-0 bg-blue-500 text-white text-[10px] font-black px-3 py-1 rounded-bl-xl uppercase tracking-wider">
+              Popular Tonight
+            </div>
+            <div>
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-12 h-12 bg-orange-50 rounded-xl flex items-center justify-center text-2xl border border-orange-200">
+                  🍚
+                </div>
+                <div>
+                  <h3 class="font-bold text-slate-900 leading-tight">Meghana Biryani House</h3>
+                  <p class="text-xs text-slate-500">Authentic Hyderabadi • 4.5 ★</p>
+                </div>
+              </div>
+
+              <!-- Pool Progress -->
+              <div class="space-y-1.5 my-4">
+                <div class="flex justify-between text-xs font-semibold">
+                  <span class="text-slate-600">Wing Pool Progress</span>
+                  <span class="text-blue-600 font-bold">3 / 4 Students</span>
+                </div>
+                <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                  <div class="bg-blue-500 h-full rounded-full transition-all duration-500" style="width: 75%"></div>
+                </div>
+                <p class="text-[11px] text-slate-500 flex items-center gap-1 mt-1">
+                  <i data-lucide="users" class="w-3 h-3 text-slate-400"></i> Varun, Deep, Aniket (H4)
+                </p>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+              <div>
+                <span class="text-[11px] text-slate-400 line-through">₹55 delivery</span>
+                <div class="text-sm font-black text-emerald-600">₹0 Delivery Fee</div>
+              </div>
+              <button onclick="selectPool('Meghana Biryani House', 'Chicken Boneless Biryani (Mini)', 199, '₹0')" class="bg-swiggy-orange hover:bg-orange-600 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition shadow-md shadow-orange-100 flex items-center gap-1.5">
+                Join & Add Item <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Checkout Simulation Drawer / Card -->
+      <div id="drop-checkout-card" class="bg-white rounded-2xl p-6 border-2 border-orange-200 shadow-lg hidden">
+        <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-orange-100 text-swiggy-orange rounded-xl flex items-center justify-center font-bold">
+              <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-slate-900" id="cart-restaurant-name">Selected Pool</h3>
+              <p class="text-xs text-slate-500">Batched Drop at Main Gate Pod • 11:30 PM Window</p>
+            </div>
+          </div>
+          <button onclick="cancelDropOrder()" class="text-xs text-slate-400 hover:text-slate-600">Cancel</button>
+        </div>
+
+        <div class="py-4 space-y-3">
+          <div class="flex justify-between items-center text-sm">
+            <span class="font-medium text-slate-800" id="cart-item-name">Classic Chicken Roll</span>
+            <span class="font-bold text-slate-900" id="cart-item-price">₹140</span>
+          </div>
+
+          <!-- Unit Economics Breakdown -->
+          <div class="bg-slate-50 p-3.5 rounded-xl space-y-2 text-xs border border-slate-200">
+            <div class="flex justify-between text-slate-600">
+              <span>Standard Individual Delivery Fee</span>
+              <span class="line-through text-slate-400">₹45.00</span>
+            </div>
+            <div class="flex justify-between text-emerald-700 font-bold">
+              <span class="flex items-center gap-1">
+                <i data-lucide="tag" class="w-3.5 h-3.5"></i> Campus Squad Pool Discount
+              </span>
+              <span id="cart-delivery-discount">-₹45.00</span>
+            </div>
+            <div class="flex justify-between text-slate-600">
+              <span>Platform & Handling Fee</span>
+              <span>₹4.00</span>
+            </div>
+            <div class="pt-2 border-t border-slate-200 flex justify-between text-sm font-black text-slate-900">
+              <span>Total To Pay</span>
+              <span class="text-swiggy-orange" id="cart-total">₹144.00</span>
+            </div>
+          </div>
+
+          <div class="bg-amber-50 text-amber-900 p-3 rounded-xl text-xs flex items-center gap-2 border border-amber-200">
+            <i data-lucide="info" class="w-4 h-4 text-amber-600 flex-shrink-0"></i>
+            <span><strong>Campus Pod Drop:</strong> You will pick up your tamper-sealed hot order at Gate 1 Pod using a 4-digit OTP.</span>
+          </div>
+        </div>
+
+        <button onclick="confirmDropOrder()" class="w-full bg-swiggy-orange hover:bg-orange-600 text-white font-extrabold py-3.5 rounded-xl transition text-sm flex items-center justify-center gap-2 shadow-lg shadow-orange-200">
+          Place Batched Order • 1-Tap UPI
+        </button>
+      </div>
+
+      <!-- Confirmed Order Status (Simulated Gate Drop Pod) -->
+      <div id="drop-confirmed-card" class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-6 hidden">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <div class="w-14 h-14 bg-emerald-500 text-white rounded-2xl flex items-center justify-center text-2xl font-black shadow-md shadow-emerald-200">
+              ✓
+            </div>
+            <div>
+              <span class="bg-emerald-200 text-emerald-900 text-[10px] font-black px-2 py-0.5 rounded uppercase tracking-wider">Order Batched & In Kitchen</span>
+              <h3 class="text-lg font-black text-slate-900 mt-1">Batch #402 Assigned to Rider Ramesh</h3>
+              <p class="text-xs text-slate-600">Rider is bringing 7 wing orders together to Main Gate Pod • Estimated Arrival: 11:32 PM</p>
+            </div>
+          </div>
+
+          <div class="bg-white p-3.5 rounded-xl border border-emerald-200 text-center min-w-[160px]">
+            <span class="text-[10px] text-slate-500 uppercase tracking-wider font-bold block">Gate Pickup OTP</span>
+            <div class="text-2xl font-mono font-black text-slate-900 tracking-widest my-0.5">8492</div>
+            <span class="text-[10px] text-emerald-600 font-semibold">Show at Gate 1 Pod</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- TAB 2: DINEOUT TABLEMATES (SOCIAL SPLITTING) -->
+    <!-- ========================================== -->
+    <div id="view-dineout" class="space-y-6 hidden">
+      <!-- Dineout Hero -->
+      <div class="bg-gradient-to-r from-rose-950 via-slate-900 to-slate-900 text-white rounded-2xl p-6 shadow-xl relative overflow-hidden">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="space-y-2">
+            <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30 text-xs font-bold uppercase tracking-wider">
+              <i data-lucide="users-2" class="w-3.5 h-3.5"></i> Dineout Campus Mode
+            </div>
+            <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight">Tablemates: Live Shared Bill & Split</h1>
+            <p class="text-slate-300 text-sm max-w-xl">
+              Eliminate the awkward <em class="text-rose-300">"Tu de de, main GPay karunga"</em>. Scan 1 table QR with your friends, build a shared live order, and let Swiggy instantly split and collect each share via individual 1-tap UPI.
+            </p>
+          </div>
+
+          <!-- Restaurant Status -->
+          <div class="bg-white/10 backdrop-blur-md border border-white/20 p-4 rounded-xl min-w-[220px]">
+            <div class="flex items-center gap-2 text-rose-300 font-bold text-xs uppercase tracking-wider">
+              <i data-lucide="store" class="w-4 h-4"></i> Campus Adda Partner
+            </div>
+            <div class="text-lg font-black text-white mt-1">Chai Point & Bites</div>
+            <p class="text-xs text-slate-300">Table #04 (Near Window) • 4 Friends Seated</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Table Workspace -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Left 2 Cols: Collaborative Order Items -->
+        <div class="lg:col-span-2 space-y-4">
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+              <h3 class="font-black text-slate-900 flex items-center gap-2">
+                <i data-lucide="clipboard-list" class="w-4 h-4 text-swiggy-orange"></i>
+                Shared Live Table Cart
+              </h3>
+              <span class="text-xs font-bold bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full">
+                4 Active Diners
+              </span>
+            </div>
+
+            <!-- Table Diner Avatars -->
+            <div class="flex items-center gap-3 py-3 border-b border-slate-100 overflow-x-auto">
+              <div class="flex items-center gap-2 bg-orange-50 border border-orange-200 px-3 py-1.5 rounded-xl flex-shrink-0">
+                <div class="w-6 h-6 rounded-full bg-swiggy-orange text-white text-[10px] font-black flex items-center justify-center">You</div>
+                <span class="text-xs font-bold text-slate-800">You (Host)</span>
+              </div>
+              <div class="flex items-center gap-2 bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-xl flex-shrink-0">
+                <div class="w-6 h-6 rounded-full bg-blue-500 text-white text-[10px] font-black flex items-center justify-center">AR</div>
+                <span class="text-xs font-bold text-slate-700">Aryan</span>
+              </div>
+              <div class="flex items-center gap-2 bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-xl flex-shrink-0">
+                <div class="w-6 h-6 rounded-full bg-purple-500 text-white text-[10px] font-black flex items-center justify-center">RI</div>
+                <span class="text-xs font-bold text-slate-700">Riya</span>
+              </div>
+              <div class="flex items-center gap-2 bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-xl flex-shrink-0">
+                <div class="w-6 h-6 rounded-full bg-emerald-500 text-white text-[10px] font-black flex items-center justify-center">KB</div>
+                <span class="text-xs font-bold text-slate-700">Kabir</span>
+              </div>
+            </div>
+
+            <!-- Items List with Assignees -->
+            <div class="divide-y divide-slate-100 text-sm" id="table-items-list">
+              <div class="py-3 flex items-center justify-between">
+                <div>
+                  <div class="font-bold text-slate-800">2x Masala Chai + Bun Maska</div>
+                  <div class="text-xs text-slate-500 flex items-center gap-1.5 mt-0.5">
+                    <span class="px-1.5 py-0.5 bg-orange-100 text-orange-800 text-[10px] font-bold rounded">You</span>
+                    <span class="px-1.5 py-0.5 bg-blue-100 text-blue-800 text-[10px] font-bold rounded">Aryan</span>
+                  </div>
+                </div>
+                <div class="font-black text-slate-900">₹180</div>
+              </div>
+
+              <div class="py-3 flex items-center justify-between">
+                <div>
+                  <div class="font-bold text-slate-800">1x Peri Peri Crinkle Fries (Large)</div>
+                  <div class="text-xs text-slate-500 flex items-center gap-1.5 mt-0.5">
+                    <span class="px-1.5 py-0.5 bg-slate-100 text-slate-700 text-[10px] font-bold rounded">Shared by all 4</span>
+                  </div>
+                </div>
+                <div class="font-black text-slate-900">₹160</div>
+              </div>
+
+              <div class="py-3 flex items-center justify-between">
+                <div>
+                  <div class="font-bold text-slate-800">1x Paneer Tikka Sandwich</div>
+                  <div class="text-xs text-slate-500 flex items-center gap-1.5 mt-0.5">
+                    <span class="px-1.5 py-0.5 bg-purple-100 text-purple-800 text-[10px] font-bold rounded">Riya</span>
+                  </div>
+                </div>
+                <div class="font-black text-slate-900">₹150</div>
+              </div>
+
+              <div class="py-3 flex items-center justify-between">
+                <div>
+                  <div class="font-bold text-slate-800">1x Cold Coffee with Ice Cream</div>
+                  <div class="text-xs text-slate-500 flex items-center gap-1.5 mt-0.5">
+                    <span class="px-1.5 py-0.5 bg-emerald-100 text-emerald-800 text-[10px] font-bold rounded">Kabir</span>
+                  </div>
+                </div>
+                <div class="font-black text-slate-900">₹140</div>
+              </div>
+            </div>
+
+            <!-- Quick Add Simulation -->
+            <div class="pt-4 border-t border-slate-100 flex items-center gap-2">
+              <button onclick="addTableItem('Chocolate Walnut Brownie', 120, 'Shared by all 4')" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-3 py-2 rounded-xl transition flex items-center gap-1">
+                + Add Brownie (₹120)
+              </button>
+              <button onclick="addTableItem('Extra Kulhad Chai', 45, 'You')" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-3 py-2 rounded-xl transition flex items-center gap-1">
+                + Add Chai (₹45)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Col: Real-time Split Breakdown -->
+        <div class="space-y-4">
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+            <h3 class="font-black text-slate-900 text-sm uppercase tracking-wider text-slate-500">
+              1-Tap Split Calculator
+            </h3>
+
+            <!-- Split Mode Toggle -->
+            <div class="grid grid-cols-2 gap-1 bg-slate-100 p-1 rounded-xl text-xs font-bold">
+              <button id="split-by-item-btn" onclick="setSplitMode('item')" class="py-1.5 bg-white text-swiggy-orange rounded-lg shadow-sm">
+                Item-Wise (Fair)
+              </button>
+              <button id="split-equal-btn" onclick="setSplitMode('equal')" class="py-1.5 text-slate-600 rounded-lg">
+                Equal Split
+              </button>
+            </div>
+
+            <!-- Individual Member Breakdown -->
+            <div class="space-y-2.5 text-xs font-medium" id="split-members-container">
+              <div class="flex items-center justify-between p-2.5 bg-orange-50/70 border border-orange-200 rounded-xl">
+                <div class="flex items-center gap-2">
+                  <div class="w-5 h-5 rounded-full bg-swiggy-orange text-white text-[9px] font-black flex items-center justify-center">You</div>
+                  <span class="font-bold text-slate-900">Your Share</span>
+                </div>
+                <span class="font-extrabold text-sm text-swiggy-orange" id="share-you">₹130</span>
+              </div>
+
+              <div class="flex items-center justify-between p-2.5 bg-slate-50 border border-slate-200 rounded-xl">
+                <div class="flex items-center gap-2">
+                  <div class="w-5 h-5 rounded-full bg-blue-500 text-white text-[9px] font-black flex items-center justify-center">AR</div>
+                  <span>Aryan</span>
+                </div>
+                <span class="font-bold text-slate-800" id="share-aryan">₹130</span>
+              </div>
+
+              <div class="flex items-center justify-between p-2.5 bg-slate-50 border border-slate-200 rounded-xl">
+                <div class="flex items-center gap-2">
+                  <div class="w-5 h-5 rounded-full bg-purple-500 text-white text-[9px] font-black flex items-center justify-center">RI</div>
+                  <span>Riya</span>
+                </div>
+                <span class="font-bold text-slate-800" id="share-riya">₹190</span>
+              </div>
+
+              <div class="flex items-center justify-between p-2.5 bg-slate-50 border border-slate-200 rounded-xl">
+                <div class="flex items-center gap-2">
+                  <div class="w-5 h-5 rounded-full bg-emerald-500 text-white text-[9px] font-black flex items-center justify-center">KB</div>
+                  <span>Kabir</span>
+                </div>
+                <span class="font-bold text-slate-800" id="share-kabir">₹180</span>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-slate-100 flex justify-between items-center text-sm font-black text-slate-900">
+              <span>Total Table Bill</span>
+              <span class="text-lg" id="table-total-amount">₹630.00</span>
+            </div>
+
+            <!-- Trigger Pay -->
+            <button onclick="triggerDineoutPayment()" id="btn-pay-dineout" class="w-full bg-swiggy-orange hover:bg-orange-600 text-white font-extrabold py-3 rounded-xl transition text-xs flex items-center justify-center gap-2 shadow-md shadow-orange-100">
+              <i data-lucide="smartphone" class="w-4 h-4"></i> Pay My Share via UPI (₹130)
+            </button>
+
+            <!-- Success Pill -->
+            <div id="dineout-success-pill" class="bg-emerald-50 border border-emerald-300 text-emerald-800 p-3 rounded-xl text-xs font-semibold hidden flex items-center gap-2">
+              <i data-lucide="check-circle" class="w-4 h-4 text-emerald-600 flex-shrink-0"></i>
+              <span>Paid! Auto-notified table mates. Dineout cashback credited.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- TAB 3: SWIGGY MCP AI HUB (AGENT SIMULATOR)  -->
+    <!-- ========================================== -->
+    <div id="view-mcp" class="space-y-6 hidden">
+      <!-- MCP Hero Banner -->
+      <div class="bg-gradient-to-r from-purple-950 via-slate-900 to-indigo-950 text-white rounded-2xl p-6 shadow-xl relative">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="space-y-2">
+            <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30 text-xs font-bold uppercase tracking-wider">
+              <i data-lucide="terminal" class="w-3.5 h-3.5"></i> Swiggy Model Context Protocol (MCP)
+            </div>
+            <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight">AI Campus Food Orchestrator</h1>
+            <p class="text-slate-300 text-sm max-w-xl">
+              Demonstrating how Swiggy MCP tools power conversational discovery, pool matching, hostel batch routing, and automated table split settlements through natural language.
+            </p>
+          </div>
+
+          <div class="bg-white/10 backdrop-blur-md border border-white/20 p-4 rounded-xl text-xs font-mono min-w-[220px]">
+            <div class="text-purple-300 font-bold mb-1">MCP Server: Active</div>
+            <div class="text-slate-300">protocol: v1.0.4</div>
+            <div class="text-slate-300">tools_registered: 4</div>
+            <div class="text-emerald-400 font-bold mt-1">status: connected_to_swiggy_core</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MCP Workspace Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Chat Console -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col h-[520px]">
+          <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+            <div class="flex items-center gap-2">
+              <div class="w-3 h-3 rounded-full bg-purple-500 animate-pulse"></div>
+              <h3 class="font-black text-slate-900 text-sm">Swiggy Student Assistant</h3>
+            </div>
+            <span class="text-[11px] text-slate-400 font-mono">llm: gemini-3.8-flash</span>
+          </div>
+
+          <!-- Message History -->
+          <div class="flex-1 overflow-y-auto py-4 space-y-3.5 text-xs" id="chat-messages">
+            <div class="bg-slate-100 p-3 rounded-2xl rounded-tl-sm text-slate-800 max-w-[85%]">
+              Hey Aryan! 👋 I'm your Swiggy Campus Concierge. I can find midnight hostel batch drops, group pools, or split your Dineout bills. What are you craving?
+            </div>
+          </div>
+
+          <!-- Quick Prompts -->
+          <div class="py-2 flex flex-wrap gap-1.5 border-t border-slate-100">
+            <button onclick="sendQuickPrompt('Find midnight pools near Hostel 4')" class="text-[11px] bg-slate-100 hover:bg-purple-50 hover:text-purple-700 text-slate-700 font-medium px-2.5 py-1 rounded-lg border border-slate-200 transition">
+              🔍 "Find midnight pools near Hostel 4"
+            </button>
+            <button onclick="sendQuickPrompt('I have ₹150 budget for dinner')" class="text-[11px] bg-slate-100 hover:bg-purple-50 hover:text-purple-700 text-slate-700 font-medium px-2.5 py-1 rounded-lg border border-slate-200 transition">
+              💰 "Meals under ₹150"
+            </button>
+            <button onclick="sendQuickPrompt('Split Table 4 bill between 4 friends')" class="text-[11px] bg-slate-100 hover:bg-purple-50 hover:text-purple-700 text-slate-700 font-medium px-2.5 py-1 rounded-lg border border-slate-200 transition">
+              🧾 "Split Table 4 bill"
+            </button>
+          </div>
+
+          <!-- Input bar -->
+          <div class="flex gap-2 pt-2">
+            <input id="user-chat-input" type="text" placeholder="Ask anything (e.g. Find rolls near gate 1 drop)..." class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-purple-500">
+            <button onclick="handleUserChat()" class="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1 shadow-sm">
+              Send <i data-lucide="send" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Live MCP Tool Execution Inspector -->
+        <div class="bg-slate-900 text-slate-100 rounded-2xl p-5 border border-slate-800 shadow-sm flex flex-col h-[520px]">
+          <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+            <div class="flex items-center gap-2">
+              <i data-lucide="code-2" class="w-4 h-4 text-purple-400"></i>
+              <h3 class="font-mono text-xs font-bold text-slate-300">Swiggy MCP Tool Execution Inspector</h3>
+            </div>
+            <span class="text-[10px] bg-slate-800 text-emerald-400 font-mono px-2 py-0.5 rounded">live trace</span>
+          </div>
+
+          <!-- Inspector Content -->
+          <div class="flex-1 overflow-y-auto py-3 font-mono text-[11px] space-y-3" id="mcp-logs">
+            <div class="text-slate-500">// Waiting for user invocation to trigger Swiggy MCP tools...</div>
+            <div class="p-3 bg-slate-950 rounded-xl border border-slate-800/80">
+              <div class="text-purple-400 font-semibold mb-1">REGISTERED TOOLS:</div>
+              <ul class="text-slate-400 list-disc list-inside space-y-0.5">
+                <li><span class="text-amber-300">swiggy.get_campus_pools</span>(location, drop_time)</li>
+                <li><span class="text-amber-300">swiggy.join_squad_order</span>(pool_id, items)</li>
+                <li><span class="text-amber-300">swiggy.calculate_table_split</span>(table_id, split_type)</li>
+                <li><span class="text-amber-300">swiggy.get_budget_meals</span>(max_inr, dietary)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-10 py-5">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <div>
+        <strong>Swiggy CampusHub</strong> • Food for Thought 2.0 Competition Prototype Submission
+      </div>
+      <div class="flex items-center gap-4">
+        <span>Framework: Swiggy MCP + React/Tailwind</span>
+        <span>Target: 40M+ Indian College Students</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive JavaScript Logic -->
+  <script>
+    // Initialize icons
+    lucide.createIcons();
+
+    // Tab Switching
+    function switchTab(tab) {
+      const tabs = ['drop', 'dineout', 'mcp'];
+      tabs.forEach(t => {
+        const view = document.getElementById(`view-${t}`);
+        const btn = document.getElementById(`tab-${t}`);
+        if (t === tab) {
+          view.classList.remove('hidden');
+          btn.className = "px-4 py-2 rounded-lg font-bold text-xs md:text-sm flex items-center gap-2 transition-all bg-white text-swiggy-orange shadow-sm";
+        } else {
+          view.classList.add('hidden');
+          btn.className = "px-4 py-2 rounded-lg font-semibold text-xs md:text-sm flex items-center gap-2 transition-all text-slate-600 hover:text-slate-900";
+        }
+      });
+      lucide.createIcons();
+    }
+
+    // TAB 1: Pool Selection & Checkout
+    function selectPool(restName, itemName, price, fee) {
+      document.getElementById('cart-restaurant-name').innerText = restName;
+      document.getElementById('cart-item-name').innerText = itemName;
+      document.getElementById('cart-item-price').innerText = `₹${price}.00`;
+      document.getElementById('cart-delivery-discount').innerText = fee === '₹0' ? '-₹45.00' : '-₹36.00';
+      const total = price + (fee === '₹0' ? 0 : 9) + 4;
+      document.getElementById('cart-total').innerText = `₹${total}.00`;
+
+      const checkoutCard = document.getElementById('drop-checkout-card');
+      checkoutCard.classList.remove('hidden');
+      checkoutCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      document.getElementById('drop-confirmed-card').classList.add('hidden');
+    }
+
+    function cancelDropOrder() {
+      document.getElementById('drop-checkout-card').classList.add('hidden');
+    }
+
+    function confirmDropOrder() {
+      document.getElementById('drop-checkout-card').classList.add('hidden');
+      const confirmed = document.getElementById('drop-confirmed-card');
+      confirmed.classList.remove('hidden');
+      confirmed.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+      // Append trace to MCP if open
+      logMcpAction("swiggy.join_squad_order", {
+        campus_id: "IITD-MAIN",
+        pod_location: "Gate 1 Security Pod",
+        pool_id: "POOL-DELHI-402",
+        order_value: 140,
+        delivery_fee_charged: 0,
+        batch_count: 7
+      });
+    }
+
+    // TAB 2: Dineout Tablemates Logic
+    let tableTotal = 630;
+    let splitMode = 'item';
+
+    function addTableItem(name, price, assignedTo) {
+      tableTotal += price;
+      const list = document.getElementById('table-items-list');
+      const div = document.createElement('div');
+      div.className = "py-3 flex items-center justify-between animate-pulse-fast";
+      div.innerHTML = `
+        <div>
+          <div class="font-bold text-slate-800">1x ${name}</div>
+          <div class="text-xs text-slate-500 flex items-center gap-1.5 mt-0.5">
+            <span class="px-1.5 py-0.5 bg-slate-100 text-slate-700 text-[10px] font-bold rounded">${assignedTo}</span>
+          </div>
+        </div>
+        <div class="font-black text-slate-900">₹${price}</div>
+      `;
+      list.appendChild(div);
+      setTimeout(() => div.classList.remove('animate-pulse-fast'), 800);
+
+      recalcSplit();
+    }
+
+    function setSplitMode(mode) {
+      splitMode = mode;
+      const btnItem = document.getElementById('split-by-item-btn');
+      const btnEq = document.getElementById('split-equal-btn');
+      if (mode === 'item') {
+        btnItem.className = "py-1.5 bg-white text-swiggy-orange rounded-lg shadow-sm";
+        btnEq.className = "py-1.5 text-slate-600 rounded-lg";
+      } else {
+        btnEq.className = "py-1.5 bg-white text-swiggy-orange rounded-lg shadow-sm";
+        btnItem.className = "py-1.5 text-slate-600 rounded-lg";
+      }
+      recalcSplit();
+    }
+
+    function recalcSplit() {
+      document.getElementById('table-total-amount').innerText = `₹${tableTotal}.00`;
+      if (splitMode === 'equal') {
+        const share = Math.round(tableTotal / 4);
+        document.getElementById('share-you').innerText = `₹${share}`;
+        document.getElementById('share-aryan').innerText = `₹${share}`;
+        document.getElementById('share-riya').innerText = `₹${share}`;
+        document.getElementById('share-kabir').innerText = `₹${share}`;
+        document.getElementById('btn-pay-dineout').innerHTML = `<i data-lucide="smartphone" class="w-4 h-4"></i> Pay My Share via UPI (₹${share})`;
+      } else {
+        const extra = Math.round((tableTotal - 630) / 4);
+        document.getElementById('share-you').innerText = `₹${130 + extra}`;
+        document.getElementById('share-aryan').innerText = `₹${130 + extra}`;
+        document.getElementById('share-riya').innerText = `₹${190 + extra}`;
+        document.getElementById('share-kabir').innerText = `₹${180 + extra}`;
+        document.getElementById('btn-pay-dineout').innerHTML = `<i data-lucide="smartphone" class="w-4 h-4"></i> Pay My Share via UPI (₹${130 + extra})`;
+      }
+      lucide.createIcons();
+    }
+
+    function triggerDineoutPayment() {
+      const btn = document.getElementById('btn-pay-dineout');
+      btn.innerText = "Processing UPI Payment...";
+      btn.classList.add('opacity-75');
+
+      setTimeout(() => {
+        btn.classList.add('hidden');
+        document.getElementById('dineout-success-pill').classList.remove('hidden');
+        logMcpAction("swiggy.calculate_table_split", {
+          table_id: "CHAI-POINT-04",
+          total_bill: tableTotal,
+          split_type: splitMode,
+          user_share_settled: document.getElementById('share-you').innerText,
+          payment_status: "SUCCESS_UPI"
+        });
+      }, 1000);
+    }
+
+    // TAB 3: MCP Agent Chat Simulation
+    function logMcpAction(toolName, payload) {
+      const logs = document.getElementById('mcp-logs');
+      const entry = document.createElement('div');
+      entry.className = "p-3 bg-slate-950 rounded-xl border border-purple-500/40 text-xs";
+      entry.innerHTML = `
+        <div class="flex items-center justify-between text-purple-400 font-bold mb-1">
+          <span>TOOL CALL: ${toolName}</span>
+          <span class="text-[10px] text-slate-400">t=${new Date().toLocaleTimeString()}</span>
+        </div>
+        <pre class="text-emerald-400 overflow-x-auto text-[10px] bg-slate-900 p-2 rounded">${JSON.stringify(payload, null, 2)}</pre>
+      `;
+      logs.prepend(entry);
+    }
+
+    function sendQuickPrompt(promptText) {
+      document.getElementById('user-chat-input').value = promptText;
+      handleUserChat();
+    }
+
+    function handleUserChat() {
+      const input = document.getElementById('user-chat-input');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const chatMessages = document.getElementById('chat-messages');
+
+      // User Message
+      const userMsg = document.createElement('div');
+      userMsg.className = "bg-purple-600 text-white p-3 rounded-2xl rounded-tr-sm max-w-[85%] ml-auto text-xs font-medium";
+      userMsg.innerText = text;
+      chatMessages.appendChild(userMsg);
+      input.value = '';
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+
+      // Simulated MCP Tool Response
+      setTimeout(() => {
+        let reply = "";
+        if (text.toLowerCase().includes("hostel") || text.toLowerCase().includes("pool")) {
+          logMcpAction("swiggy.get_campus_pools", { campus: "IIT Delhi", pod: "Gate 1", current_hour: "23:25" });
+          reply = "Found 3 active midnight pools near Hostel 4! Joining **Faasos Rolls** currently has 4/5 students — ordering now unlocks **₹0 delivery** for the 11:30 PM drop wave.";
+        } else if (text.toLowerCase().includes("budget") || text.toLowerCase().includes("150")) {
+          logMcpAction("swiggy.get_budget_meals", { max_budget: 150, campus: "IIT Delhi", drop_window: "11:30 PM" });
+          reply = "Here are 3 student-favorite combos under ₹150 for the 11:30 PM batched drop:\n1. Burger King Crispy Veg (₹129 + ₹0 fee)\n2. Egg Roll Duo from Faasos (₹140 + ₹0 fee)\n3. Mini Maggi Bowl + Masala Chai (₹99 + ₹0 fee).";
+        } else if (text.toLowerCase().includes("split") || text.toLowerCase().includes("table")) {
+          logMcpAction("swiggy.calculate_table_split", { table: "Table 4 - Chai Point", diners: 4, amount: 630 });
+          reply = "Table #4 bill is ₹630 among 4 diners. Your individual share is **₹130** (Item-Wise) or **₹157.50** (Equal). Tap 'Dineout Tablemates' to trigger 1-tap UPI split!";
+        } else {
+          logMcpAction("swiggy.search_campus_restaurants", { query: text });
+          reply = `Found top student-rated spots matching "${text}". You can add items to your hostel's batched drop or visit them via Dineout Tablemates!`;
+        }
+
+        const botMsg = document.createElement('div');
+        botMsg.className = "bg-slate-100 p-3 rounded-2xl rounded-tl-sm text-slate-800 max-w-[85%] text-xs";
+        botMsg.innerHTML = reply.replace(/\n/g, '<br>');
+        chatMessages.appendChild(botMsg);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      }, 700);
+    }
+
+    document.getElementById('user-chat-input').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') handleUserChat();
+    });
+  </script>
+</body>
+</html>
